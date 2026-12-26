@@ -1,0 +1,30 @@
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body {margin:0 auto;padding:0 5% 80px;max-width:1380px;background:#faf9f5;color:#252621;font:16px/1.5 system-ui,sans-serif}
+header,strong,.heading,a:not(.project),h2,label {display:flex;align-items:center}
+header,.heading,h2 {justify-content:space-between}
+header {padding:24px 0;border-bottom:1px solid #dcdcd3}
+strong {font-size:23px;letter-spacing:-1px;gap:10px}
+strong svg {width:37px;color:#c44226}
+a {text-decoration:none;color:inherit}
+a:not(.project) {gap:7px;font-size:14px;font-weight:550;width:fit-content}
+a svg,label svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heading {margin:46px 0 32px;gap:16px;flex-wrap:wrap}
+h1 {font:normal clamp(54px,6vw,82px)/1 Georgia,serif;letter-spacing:-.055em;margin:0}
+sup {display:inline-block;vertical-align:top;margin:8px 0 0 14px;color:#ae391e;background:#f6e6dc;border-radius:24px;padding:5px 10px;letter-spacing:0;font:600 15px/1.2 system-ui}
+label {border:1px solid #d7d6ce;background:white;border-radius:24px;padding:10px 16px;gap:10px;color:#66675f}
+input {font:inherit;font-size:16px;width:190px;background:transparent;border:none;outline:none}
+label:focus-within,a:focus-visible {outline:3px solid #c44226;outline-offset:4px}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px}
+article {display:flex;flex-direction:column;overflow-wrap:anywhere}
+.project {display:block}
+img,.cover {display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:14px;border:1px solid #0001;background:#eee}
+.cover {display:grid;place-items:center;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 24px,#ffefd222 25px 26px),#a84127;color:#fff5dc;font:italic 36px Georgia;text-align:center}
+h2 {margin:16px 0 5px;font-size:21px;line-height:1.25;letter-spacing:-.035em}
+h2 svg {width:19px;height:19px;flex:none}
+p {margin:0 0 13px;color:#5e6058;font-size:15px}
+.source {margin-top:auto;color:#575951}
+a:hover {color:#b3391e}
+.project:hover img,.project:hover .cover {box-shadow:0 4px 15px #30281520}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:32px}.heading{margin:30px 0 24px}label{width:100%}input{flex:1;min-width:0}header{padding:17px 0}}

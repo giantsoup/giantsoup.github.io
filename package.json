@@ -1,0 +1,11 @@
+{
+  "name": "giantsoup.github.io",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}

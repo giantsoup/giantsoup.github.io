@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>Projects · giantsoup</title>
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+</svg>
+<header>
+  <strong><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M2 17h40q-2 15-15 17v3H17v-3Q4 32 2 17" fill="currentColor"/><path d="M13 12C8 7 17 7 13 3m9 9c-5-5 4-6 0-11m9 11c-5-5 4-5 0-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>giantsoup</strong>
+  <a href="https://github.com/giantsoup">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<main>
+  <div class="heading">
+    <h1>Projects<sup aria-live="polite"><!-- count --></sup></h1>
+    <label hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search projects" aria-label="Search projects"></label>
+  </div>
+  <div class="grid"><!-- projects --></div>
+  <p id="empty" hidden>No matching projects. Try another search.</p>
+</main>
+<script>
+const input = document.querySelector('input')
+const cards = [...document.querySelectorAll('article')]
+input.parentElement.hidden = false
+function filter() {
+  const query = input.value.trim().toLowerCase()
+  for (const card of cards) card.hidden = !card.textContent.toLowerCase().includes(query)
+  const count = cards.filter(card => !card.hidden).length
+  document.querySelector('sup').textContent = count
+  document.querySelector('#empty').hidden = count > 0
+}
+input.addEventListener('input', filter)
+window.addEventListener('pageshow', filter)
+</script>
+</html>
