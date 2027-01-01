@@ -23,7 +23,10 @@ try {
   const context = await browser.newContext({viewport:{width:390,height:844}})
   const page = await context.newPage()
   await page.goto(url)
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated')
+  await page.evaluate(() => {
+    navigator.serviceWorker.ready.then(registration => { window.directoryWorker = registration.active })
+  })
+  await page.waitForFunction(() => window.directoryWorker?.state === 'activated')
   const projects = await page.locator('.project').evaluateAll(links=>links.map(a=>a.href))
   assert(projects.length)
   const cdp = await context.newCDPSession(page)
