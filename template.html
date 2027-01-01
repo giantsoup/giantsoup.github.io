@@ -3,6 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="theme-color" content="#faf9f5">
+<meta name="apple-mobile-web-app-title" content="giantsoup">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Projects · giantsoup</title>
 <link rel="stylesheet" href="style.css">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,5 +39,14 @@ function filter() {
 }
 input.addEventListener('input', filter)
 window.addEventListener('pageshow', filter)
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  for (const link of document.querySelectorAll('.project')) {
+    link.target = '_blank'
+    link.rel = 'noopener'
+  }
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(console.warn)
+}
 </script>
 </html>
